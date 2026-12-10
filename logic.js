@@ -46,6 +46,50 @@ function parsePositiveWholeNumber(value) {
 }
 
 /**
+ * Returns today's calendar date in Pakistan (UTC+5) as YYYY-MM-DD.
+ * @returns {string}
+ */
+function getPakistanToday() {
+  const pkNow = new Date(Date.now() + 5 * 60 * 60 * 1000);
+  const year = pkNow.getUTCFullYear();
+  const month = String(pkNow.getUTCMonth() + 1).padStart(2, "0");
+  const day = String(pkNow.getUTCDate()).padStart(2, "0");
+  return `${year}-${month}-${day}`;
+}
+
+/**
+ * Validates that a date string is YYYY-MM-DD, a real calendar date,
+ * and not in the future relative to Pakistan local date (UTC+5).
+ * @param {string} dateStr
+ * @returns {{ ok: true } | { ok: false, error: string }}
+ */
+function validateTransactionDate(dateStr) {
+  if (typeof dateStr !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(dateStr)) {
+    return { ok: false, error: "Date is required in YYYY-MM-DD format." };
+  }
+
+  const [yearStr, monthStr, dayStr] = dateStr.split("-");
+  const year = Number(yearStr);
+  const month = Number(monthStr);
+  const day = Number(dayStr);
+
+  const checkDate = new Date(Date.UTC(year, month - 1, day));
+  if (
+    checkDate.getUTCFullYear() !== year ||
+    checkDate.getUTCMonth() !== month - 1 ||
+    checkDate.getUTCDate() !== day
+  ) {
+    return { ok: false, error: "Date is not a valid calendar date." };
+  }
+
+  if (dateStr > getPakistanToday()) {
+    return { ok: false, error: "Date cannot be in the future." };
+  }
+
+  return { ok: true };
+}
+
+/**
  * Creates a Mini Khata ledger instance with pure business rules.
  * @param {{ customers?: Array }} [savedData]
  */
@@ -110,6 +154,70 @@ function createKhata(savedData) {
     return { ok: true };
   }
 
+  function findCustomer(phone) {
+    const normalizedPhone = normalizePhone(phone);
+    if (!normalizedPhone) {
+      return null;
+    }
+    return customers.find((c) => c.phone === normalizedPhone) || null;
+  }
+
+  function calculateBalance(customer) {
+    let balance = 0;
+    for (const t of customer.transactions) {
+      if (t.type === "udhaar") {
+        balance += t.amount;
+      } else if (t.type === "payment") {
+        balance -= t.amount;
+      }
+    }
+    return balance;
+  }
+
+  function getBalance(phone) {
+    const customer = findCustomer(phone);
+    if (!customer) {
+      return 0;
+    }
+    return calculateBalance(customer);
+  }
+
+  function addUdhaar(phone, amount, date) {
+    const customer = findCustomer(phone);
+    if (!customer) {
+      return { ok: false, error: "Customer not found." };
+    }
+
+    const parsedAmount = parsePositiveWholeNumber(amount);
+    if (parsedAmount === null) {
+      return {
+        ok: false,
+        error: "Udhaar amount must be a positive whole number.",
+      };
+    }
+
+    const dateCheck = validateTransactionDate(date);
+    if (!dateCheck.ok) {
+      return dateCheck;
+    }
+
+    const currentBalance = calculateBalance(customer);
+    if (currentBalance + parsedAmount > customer.limit) {
+      return {
+        ok: false,
+        error: "Udhaar exceeds customer's udhaar limit.",
+      };
+    }
+
+    customer.transactions.push({
+      type: "udhaar",
+      amount: parsedAmount,
+      date,
+    });
+
+    return { ok: true };
+  }
+
   function getData() {
     return {
       customers: customers.map((c) => ({
@@ -123,6 +231,8 @@ function createKhata(savedData) {
 
   return {
     addCustomer,
+    addUdhaar,
+    getBalance,
     getData,
   };
 }
