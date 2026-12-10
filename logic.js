@@ -21,7 +21,7 @@ function normalizePhone(phone) {
  * @returns {boolean}
  */
 function isValidPakistaniPhone(normalizedPhone) {
-  return /^03\d{9}$/.test(normalizedPhone);
+  return /^03\d+$/.test(normalizedPhone);
 }
 
 /**
