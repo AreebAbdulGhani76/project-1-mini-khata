@@ -1,6 +1,8 @@
 # tasks.md: small steps in order
 
-Write 5 to 8 tasks. Each one needs its rule numbers and a check.
-
-- [ ] Task 1 (R1): ... Check: ...
-- [ ] Task 2 (R_): ... Check: ...
+- [ ] Task 1 (R1, R6): Implement `createKhata(savedData)`, `getData()`, and `addCustomer({ name, phone, limit })` in `logic.js` with name trimming, phone normalization, duplicate checks, and whole-number limit validation. Check: Adding valid/invalid/duplicate customers returns expected `{ ok: true }` or `{ ok: false, error }` without mutating state on failure.
+- [ ] Task 2 (R2, R3, R4, R6): Implement `getBalance(phone)` and `addUdhaar(phone, amount, date)` in `logic.js` with positive whole-number amount checks, required non-future date validation, and limit enforcement. Check: T1, T4, T5, T6, and T8 pass in `tests.html`.
+- [ ] Task 3 (R2, R3, R5, R6): Implement `addPayment(phone, amount, date)` in `logic.js` with amount/date validation and balance check (`amount <= balance`). Check: All given tests T1–T8 pass in `tests.html`.
+- [ ] Task 4 (R1–R6): Build the page layout and styles in `index.html` with forms for Add Customer, Add Udhaar, and Receive Payment, a customer search box, a customer list (with balance & limit), a transaction history section, and an error/status message area. Check: `index.html` renders cleanly and loads `logic.js` and `ui.js` with normal `<script>` tags.
+- [ ] Task 5 (R1–R7): Implement `ui.js` to connect forms/buttons to `createKhata`, default date inputs to today's date, show clear error/success messages, render customer balances, search, and transaction history, and auto-save/load via `localStorage` (`miniKhataData`). Check: Adding customers, udhaar, and payments updates the UI and survives page refresh.
+- [ ] Task 6 (R1–R7): Add custom tests (T9+) at the bottom of `tests.js` for phone normalization, date validation, decimal/non-numeric inputs, and `savedData` reload, and verify everything in `tests.html` and `index.html`. Check: All tests pass in `tests.html` and all manual UI flows work.
