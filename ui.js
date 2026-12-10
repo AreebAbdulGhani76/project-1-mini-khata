@@ -21,7 +21,7 @@
   }
 
   function isValidPakistaniMobile(phone) {
-    return /^03\d{9}$/.test(phone);
+    return /^03\d+$/.test(phone);
   }
 
   function loadSavedData() {
