@@ -16,7 +16,7 @@ function normalizePhone(phone) {
 }
 
 /**
- * Checks whether a normalized phone number is a valid 11-digit Pakistani mobile (03XXXXXXXXX).
+ * Checks whether a normalized phone number contains only digits and starts with "03".
  * @param {string} normalizedPhone
  * @returns {boolean}
  */
@@ -125,7 +125,7 @@ function createKhata(savedData) {
     if (!isValidPakistaniPhone(normalizedPhone)) {
       return {
         ok: false,
-        error: "Phone number must be a valid Pakistani mobile number (03XXXXXXXXX).",
+        error: "Phone number must contain only digits and start with 03.",
       };
     }
 

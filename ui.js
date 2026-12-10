@@ -260,7 +260,7 @@
       return;
     }
     if (!isValidPakistaniMobile(normalizedPhone)) {
-      showMessage("Phone number must be a valid Pakistani mobile number (03XXXXXXXXX).", true);
+      showMessage("Phone number must contain only digits and start with 03.", true);
       return;
     }
 

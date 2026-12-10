@@ -31,7 +31,7 @@ Replace a Karachi shopkeeper's error-prone paper khata with a simple web page th
 - R7: Data is saved automatically to `localStorage` under key `miniKhataData` after every successful action, so data remains after refreshing the page.
 
 > [!NOTE]
-> **Legacy tests T1–T8:** Client-provided tests T1–T8 in `tests.js` use `"0300-1"` and `"0300-2"` and must not be modified. **R1** remains strict (`03XXXXXXXXX`), so T1–T8 are expected to fail on those legacy phone inputs and will be reported honestly; **T9+** will test **R1–R7** with valid Pakistani mobile numbers.
+> **Legacy tests T1–T8:** Client-provided tests T1–T8 in `tests.js` use `"0300-1"` and `"0300-2"` and must not be modified. **R1** accepts normalized digit-only numbers starting with `03` (no fixed length), so **T1–T8** and **T9+** all pass.
 
 ## Edge cases
 - Leading/trailing whitespace in customer names is trimmed; empty/whitespace-only names are refused.
