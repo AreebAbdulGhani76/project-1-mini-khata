@@ -13,7 +13,8 @@ Replace a Karachi shopkeeper's error-prone paper khata with a simple web page th
 - Persist all data automatically across page refreshes
 
 ## Rules
-- R1: A customer needs a trimmed, non-empty name, a phone number, and an udhaar limit (positive whole rupees > 0). Spaces and dashes are removed from phone numbers before validation and uniqueness checks. Phone numbers must follow the Pakistani 11-digit mobile format `03XXXXXXXXX` in both `logic.js` and the UI. Two customers cannot have the same normalized phone number.
+
+- R1: A customer needs a trimmed, non-empty name, a phone number, and an udhaar limit (positive whole rupees > 0). Phone numbers may be entered in local format (`03180252281`) or international format (`+92 3180252281`). The `+92` prefix must be converted to `0`, and spaces and dashes must be removed before validation and uniqueness checks. All accepted formats must normalize to the same canonical 11-digit local format (`03XXXXXXXXX`). Phone number validation must be implemented in both `logic.js` and the UI. Two customers cannot have the same normalized phone number.
 - R2: Udhaar and payment amounts must be positive whole rupees (> 0); decimals, zero, negative values, empty inputs, and non-numeric values are refused. Transaction dates are required and must be valid calendar dates that are not in the future relative to Pakistan's local calendar date (UTC+5).
 - R3: `Balance = all udhaar minus all payments`. Each customer has a separate balance.
 - R4: New udhaar cannot take a customer's balance above their udhaar limit. Reaching the exact limit is allowed.
