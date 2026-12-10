@@ -182,7 +182,7 @@ function createKhata(savedData) {
     return calculateBalance(customer);
   }
 
-  function addUdhaar(phone, amount, date) {
+  function validateTransactionInput(phone, amount, date, label) {
     const customer = findCustomer(phone);
     if (!customer) {
       return { ok: false, error: "Customer not found." };
@@ -192,7 +192,7 @@ function createKhata(savedData) {
     if (parsedAmount === null) {
       return {
         ok: false,
-        error: "Udhaar amount must be a positive whole number.",
+        error: `${label} amount must be a positive whole number.`,
       };
     }
 
@@ -201,6 +201,16 @@ function createKhata(savedData) {
       return dateCheck;
     }
 
+    return { ok: true, customer, parsedAmount };
+  }
+
+  function addUdhaar(phone, amount, date) {
+    const validated = validateTransactionInput(phone, amount, date, "Udhaar");
+    if (!validated.ok) {
+      return validated;
+    }
+
+    const { customer, parsedAmount } = validated;
     const currentBalance = calculateBalance(customer);
     if (currentBalance + parsedAmount > customer.limit) {
       return {
@@ -211,6 +221,30 @@ function createKhata(savedData) {
 
     customer.transactions.push({
       type: "udhaar",
+      amount: parsedAmount,
+      date,
+    });
+
+    return { ok: true };
+  }
+
+  function addPayment(phone, amount, date) {
+    const validated = validateTransactionInput(phone, amount, date, "Payment");
+    if (!validated.ok) {
+      return validated;
+    }
+
+    const { customer, parsedAmount } = validated;
+    const currentBalance = calculateBalance(customer);
+    if (parsedAmount > currentBalance) {
+      return {
+        ok: false,
+        error: "Payment cannot be greater than current balance.",
+      };
+    }
+
+    customer.transactions.push({
+      type: "payment",
       amount: parsedAmount,
       date,
     });
@@ -232,6 +266,7 @@ function createKhata(savedData) {
   return {
     addCustomer,
     addUdhaar,
+    addPayment,
     getBalance,
     getData,
   };
