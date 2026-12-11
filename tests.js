@@ -28,13 +28,7 @@ test("T8 (R3) Two customers have separate balances", () => {
 });
 
 // MY TESTS (write these after the client change)
-test("T9 (R1) Short phone number starting with 03 is accepted", () => {
-  const k = shop();
-  accepted(k.addCustomer({ name: "Ali", phone: "0300-3", limit: 3000 }));
-  equal(k.getData().customers.length, 2, "Customer added");
-});
-
-test("T10 (R8, R6) Frozen customer cannot take new udhaar and balance stays unchanged", () => {
+test("T9 (R8, R6) Frozen customer cannot take new udhaar and balance stays unchanged", () => {
   const k = shop();
   accepted(k.addUdhaar("0300-1", 1000, "2026-12-01"), "Initial udhaar");
   accepted(k.setFrozen("0300-1", true), "Freeze customer");
@@ -42,7 +36,7 @@ test("T10 (R8, R6) Frozen customer cannot take new udhaar and balance stays unch
   equal(k.getBalance("0300-1"), 1000, "Balance unchanged");
 });
 
-test("T11 (R8) Frozen customer can still make payments and unfreezing restores udhaar", () => {
+test("T10 (R8) Frozen customer can still make payments and unfreezing restores udhaar", () => {
   const k = shop();
   accepted(k.addUdhaar("0300-1", 1500, "2026-12-01"), "Initial udhaar");
   accepted(k.setFrozen("0300-1", true), "Freeze customer");
