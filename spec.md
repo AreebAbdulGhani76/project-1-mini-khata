@@ -29,6 +29,7 @@ Replace a Karachi shopkeeper's error-prone paper khata with a simple web page th
 - R5: A payment cannot be greater than the customer's current balance.
 - R6: If any action is refused, nothing changes and a clear error message is returned/shown.
 - R7: Data is saved automatically to `localStorage` under key `miniKhataData` after every successful action, so data remains after refreshing the page.
+- R8: A customer can be frozen or unfrozen (`setFrozen(phone, frozen)`). A frozen customer cannot take new udhaar (refused with a clear error message and unchanged balance), but can still make payments. Unfreezing restores the ability to take udhaar.
 
 > [!NOTE]
 > **Legacy tests T1–T8:** Client-provided tests T1–T8 in `tests.js` use `"0300-1"` and `"0300-2"` and must not be modified. **R1** accepts normalized digit-only numbers starting with `03` (no fixed length), so **T1–T8** and **T9+** all pass.
@@ -52,3 +53,4 @@ Replace a Karachi shopkeeper's error-prone paper khata with a simple web page th
 
 ## Change log
 - Version 1: Initial specification from `client-brief.md` and finalized discussion (including `+92` to `0` phone normalization, UTC+5 local dates, dropdown selection, `textContent` rendering, and `try/catch` persistence).
+- Version 2: Added **R8** — freeze/unfreeze udhaar per customer (`setFrozen(phone, frozen)`): frozen customers cannot take new udhaar, but can still make payments.

@@ -20,6 +20,7 @@
 - `addUdhaar(phone, amount, date)` (date looks like "2026-12-09")
 - `addPayment(phone, amount, date)`
 - `getBalance(phone)` returns a number
+- `setFrozen(phone, frozen)`
 - `getData()` returns the data to save
 - The three "add" functions return `{ ok: true }` or `{ ok: false, error: "clear message" }`
 

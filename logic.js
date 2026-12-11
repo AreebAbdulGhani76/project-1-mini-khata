@@ -103,6 +103,7 @@ function createKhata(savedData) {
           name: typeof c.name === "string" ? c.name : "",
           phone: typeof c.phone === "string" ? normalizePhone(c.phone) : "",
           limit: typeof c.limit === "number" ? c.limit : 0,
+          frozen: Boolean(c.frozen),
           transactions: Array.isArray(c.transactions)
             ? c.transactions.map((t) => ({ ...t }))
             : [],
@@ -148,6 +149,7 @@ function createKhata(savedData) {
       name: trimmedName,
       phone: normalizedPhone,
       limit: parsedLimit,
+      frozen: false,
       transactions: [],
     });
 
@@ -211,6 +213,13 @@ function createKhata(savedData) {
     }
 
     const { customer, parsedAmount } = validated;
+    if (customer.frozen) {
+      return {
+        ok: false,
+        error: "Customer udhaar is frozen.",
+      };
+    }
+
     const currentBalance = calculateBalance(customer);
     if (currentBalance + parsedAmount > customer.limit) {
       return {
@@ -252,12 +261,25 @@ function createKhata(savedData) {
     return { ok: true };
   }
 
+  function setFrozen(phone, frozen) {
+    const customer = findCustomer(phone);
+    if (!customer) {
+      return { ok: false, error: "Customer not found." };
+    }
+    if (typeof frozen !== "boolean") {
+      return { ok: false, error: "Frozen status must be true or false." };
+    }
+    customer.frozen = frozen;
+    return { ok: true };
+  }
+
   function getData() {
     return {
       customers: customers.map((c) => ({
         name: c.name,
         phone: c.phone,
         limit: c.limit,
+        frozen: Boolean(c.frozen),
         transactions: c.transactions.map((t) => ({ ...t })),
       })),
     };
@@ -268,6 +290,7 @@ function createKhata(savedData) {
     addUdhaar,
     addPayment,
     getBalance,
+    setFrozen,
     getData,
   };
 }

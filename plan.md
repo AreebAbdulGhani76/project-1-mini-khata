@@ -21,6 +21,7 @@ Saved in `localStorage` under key `miniKhataData` as JSON returned by `getData()
       "name": "Ahmed",
       "phone": "03180252281",
       "limit": 5000,
+      "frozen": false,
       "transactions": [
         { "type": "udhaar", "amount": 1500, "date": "2026-12-01" },
         { "type": "payment", "amount": 500, "date": "2026-12-02" }
@@ -44,6 +45,7 @@ In `logic.js` (`createKhata(savedData)` returns an object with):
 - `addPayment(phone, amount, date)` — enforces **R2, R3, R5, R6**: normalizes `phone`, checks customer exists, validates `amount` (positive whole number) and `date` (required, valid calendar date, not future in Pakistan UTC+5), checks `amount <= balance`.
 - `getBalance(phone)` — enforces **R3**: normalizes `phone` and returns `totalUdhaar - totalPayments` as a number.
 - `getData()` — enforces **R7**: returns `{ customers: [...] }` for `ui.js` to render (`khata.getData().customers`) and save to `localStorage`.
+- `setFrozen(phone, frozen)` — enforces **R8, R6**: normalizes `phone`, checks customer exists, validates `frozen` is a boolean, sets `customer.frozen`, and returns `{ ok: true }` or `{ ok: false, error }`. `addUdhaar` refuses new udhaar when `customer.frozen` is `true`.
 
 ## How we will test
 - Open `tests.html` in a browser to run `tests.js`: keep T1–T8 untouched and report honestly if they fail due to their legacy `"0300-1"` / `"0300-2"` phone inputs conflicting with **R1**. Add custom tests (**T9+**) at the bottom of `tests.js` using normalized phone numbers starting with `03`,

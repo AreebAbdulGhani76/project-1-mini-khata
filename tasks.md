@@ -21,3 +21,6 @@
 T9 must reject a phone number that does not start with `03`(e.g. `12345`) instead of rejecting `0300-1`, because short `03` numbers are now valid under R1.
 
 Check: All T1–T15 tests pass without modifying T1–T8.
+
+- [x] Task 7 (R8, R6): Implement `setFrozen(phone, frozen)` and frozen-customer check in `addUdhaar` in `logic.js`, and add R8 tests (`T10`, `T11`) at the bottom of `tests.js`. Check: Frozen customers are refused new udhaar (unchanged balance), can still make payments, and can take udhaar again after unfreezing; all tests T1–T11 pass.
+- [ ] Task 8 (R8): Add Freeze/Unfreeze toggle button and frozen status badge in `index.html` and `ui.js`, persisted in `miniKhataData`. Check: Toggling freeze/unfreeze updates the UI, blocks udhaar when frozen, and persists across page refresh.
